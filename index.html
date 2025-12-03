@@ -1,308 +1,292 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.2">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luna's German Radio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'german-red': '#E3000C',
+                        'german-gold': '#FFCC00',
+                        'german-black': '#222222',
+                        'card-bg': '#f7f8f9',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styling for a smooth, focused player experience */
+        .radio-card {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 0px 10px -5px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease-in-out;
+        }
+        .radio-card:hover {
+            transform: translateY(-2px);
+        }
+        .play-pause-btn {
+            background-color: #222222; /* German Black */
+            color: #FFCC00; /* German Gold */
+            transition: all 0.2s;
+        }
+        .play-pause-btn:hover {
+            background-color: #E3000C; /* German Red */
+            color: white;
+            box-shadow: 0 4px 10px rgba(227, 0, 12, 0.4);
+        }
+        .loading-ring {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #FFCC00;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
 </head>
-<body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="en"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Luna's German Radio&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Load Tailwind CSS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>tailwind.config = {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>theme: {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>extend: {</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>colors: {</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>'german-red': '#E3000C',</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>'german-gold': '#FFCC00',</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>'german-black': '#222222',</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>'card-bg': '#f7f8f9',</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>fontFamily: {</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>sans: ['Inter', 'sans-serif'],</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">                </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* Custom styling for a smooth, focused player experience */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.radio-card {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 0px 10px -5px rgba(0, 0, 0, 0.04);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.3s ease-in-out;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.radio-card:hover {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-2px);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.play-pause-btn {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: #222222; /* German Black */</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: #FFCC00; /* German Gold */</p>
-<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.play-pause-btn:hover {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: #E3000C; /* German Red */</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 10px rgba(227, 0, 12, 0.4);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.loading-ring {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: 4px solid rgba(255, 255, 255, 0.3);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-top: 4px solid #FFCC00;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>width: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>height: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>animation: spin 1s linear infinite;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>@keyframes spin {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>0% { transform: rotate(0deg); }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>100% { transform: rotate(360deg); }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body class="bg-gray-50 flex items-center justify-center min-h-screen p-4 font-sans"&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="app" class="w-full max-w-md"&gt;</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="text-center mb-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-4xl font-extrabold text-german-black tracking-tight"&gt;🇩🇪 Luna's German Radio&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-gray-500 mt-2"&gt;Listen to live German radio stations from anywhere.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="radio-card bg-card-bg p-6 rounded-xl border border-gray-100"&gt;</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Station Selector --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mb-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;label for="station-select" class="block text-sm font-medium text-gray-700 mb-2"&gt;Select Station:&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;select id="station-select" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-german-red focus:border-german-red transition duration-150 shadow-sm text-lg"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Options populated by JavaScript --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Current Track/Station Display --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-center mb-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;p id="current-station-name" class="text-2xl font-bold text-german-red mb-1 truncate"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>Select a Station</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;p id="current-status" class="text-sm text-gray-500 italic"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>Ready to stream.</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Controls --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-center space-x-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="play-pause-btn" class="play-pause-btn w-20 h-20 rounded-full flex items-center justify-center text-3xl shadow-xl hover:shadow-2xl disabled:opacity-50" disabled&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span id="control-icon" class="leading-none"&gt;&amp;#9654;&lt;/span&gt; &lt;!-- Play icon --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="loading-spinner" class="loading-ring"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Hidden Audio Element --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;audio id="audio-player" style="display: none;"&gt;&lt;/audio&gt;</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;p id="error-message" class="text-sm text-red-500 mt-6 text-center hidden p-3 bg-red-50 rounded-lg border border-red-200"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Error messages go here --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>// --- German Radio Player Logic ---</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// 1. Static List of German Radio Stations (Name and Stream URL)</p>
-<p class="p1"><span class="Apple-converted-space">        </span>// Only including DIE NEUE 107.7 and bigFM as requested, with simplified names.</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const germanStations = [</p>
-<p class="p1"><span class="Apple-converted-space">            </span>// DIE NEUE 107.7</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>name: "DIE NEUE 107.7",<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>url: "https://dieneue1077.cast.addradio.de/dieneue1077/rock/high/stream.mp3"<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>},</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>// bigFM</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>name: "bigFM",<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>url: "https://stream.bigfm.de/bw/mp3-128"<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>},</p>
-<p class="p1"><span class="Apple-converted-space">        </span>];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// 2. DOM Element References</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const audioPlayer = document.getElementById('audio-player');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const stationSelect = document.getElementById('station-select');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const playPauseBtn = document.getElementById('play-pause-btn');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const controlIcon = document.getElementById('control-icon');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const loadingSpinner = document.getElementById('loading-spinner');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const currentStationName = document.getElementById('current-station-name');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const currentStatus = document.getElementById('current-status');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const errorMessage = document.getElementById('error-message');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>let isPlaying = false;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>let currentStationUrl = null;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// 3. Initialization: Populate the dropdown</p>
-<p class="p1"><span class="Apple-converted-space">        </span>function initializePlayer() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>// Add a default placeholder option</p>
-<p class="p1"><span class="Apple-converted-space">            </span>let defaultOption = document.createElement('option');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>defaultOption.value = "";</p>
-<p class="p1"><span class="Apple-converted-space">            </span>defaultOption.textContent = "--- Select a Station to Start ---";</p>
-<p class="p1"><span class="Apple-converted-space">            </span>stationSelect.appendChild(defaultOption);</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>// Populate stations</p>
-<p class="p1"><span class="Apple-converted-space">            </span>germanStations.forEach((station, index) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>let option = document.createElement('option');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>option.value = station.url;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>option.textContent = station.name;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>option.dataset.index = index;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>stationSelect.appendChild(option);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>// Enable the button once initialized</p>
-<p class="p1"><span class="Apple-converted-space">            </span>playPauseBtn.disabled = false;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// 4. Handle Play/Pause Button Click</p>
-<p class="p1"><span class="Apple-converted-space">        </span>playPauseBtn.addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (isPlaying) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>pauseStream();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>playStream();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// 5. Handle Station Selection Change</p>
-<p class="p1"><span class="Apple-converted-space">        </span>stationSelect.addEventListener('change', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const selectedOption = stationSelect.options[stationSelect.selectedIndex];</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const newUrl = selectedOption.value;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (newUrl &amp;&amp; newUrl !== currentStationUrl) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>// New station selected, update URL and try to play</p>
-<p class="p1"><span class="Apple-converted-space">                </span>currentStationUrl = newUrl;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>currentStationName.textContent = selectedOption.textContent;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>errorMessage.classList.add('hidden');</p>
-<p class="p2"><span class="Apple-converted-space">                </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>// If it was playing, restart the stream on the new URL</p>
-<p class="p1"><span class="Apple-converted-space">                </span>if (isPlaying) {</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>pauseStream();</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>audioPlayer.src = newUrl;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>playStream();</p>
-<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>// Otherwise, just update the source and wait for play click</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>audioPlayer.src = newUrl;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>currentStatus.textContent = "Ready: Press Play to start.";</p>
-<p class="p1"><span class="Apple-converted-space">                </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>} else if (!newUrl) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>// Placeholder selected</p>
-<p class="p1"><span class="Apple-converted-space">                </span>pauseStream();</p>
-<p class="p1"><span class="Apple-converted-space">                </span>currentStationName.textContent = "Select a Station";</p>
-<p class="p1"><span class="Apple-converted-space">                </span>currentStatus.textContent = "Ready to stream.";</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// 6. Player Control Functions</p>
-<p class="p1"><span class="Apple-converted-space">        </span>function playStream() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (!currentStationUrl) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>currentStatus.textContent = "Please select a radio station first.";</p>
-<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>showLoading();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>audioPlayer.play()</p>
-<p class="p1"><span class="Apple-converted-space">                </span>.then(() =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>// Success, stream is playing</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>isPlaying = true;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>controlIcon.innerHTML = '&amp;#9208;'; // Pause icon</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>currentStatus.textContent = `Streaming live from Germany...`;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>hideLoading();</p>
-<p class="p1"><span class="Apple-converted-space">                </span>})</p>
-<p class="p1"><span class="Apple-converted-space">                </span>.catch(error =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>// Catch errors (like network/stream failure due to browser autoplay policy)</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>console.error("Playback failed (User Interaction Required?):", error);</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>showError("Autoplay failed. Please ensure you have interacted with the player once (clicked Play). If the error persists, try another station.");</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>pauseStream(false);</p>
-<p class="p1"><span class="Apple-converted-space">                </span>});</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function pauseStream(updateStatus = true) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>audioPlayer.pause();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>isPlaying = false;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>controlIcon.innerHTML = '&amp;#9654;'; // Play icon</p>
-<p class="p1"><span class="Apple-converted-space">            </span>hideLoading();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (updateStatus) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>currentStatus.textContent = "Paused.";</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// 7. Status and Error Handling</p>
-<p class="p1"><span class="Apple-converted-space">        </span>audioPlayer.addEventListener('waiting', showLoading);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>audioPlayer.addEventListener('stalled', showLoading);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>audioPlayer.addEventListener('canplay', hideLoading);</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// **FIX**: Enhanced Error Listener to provide detailed HTML5 Media Error codes</p>
-<p class="p1"><span class="Apple-converted-space">        </span>audioPlayer.addEventListener('error', (e) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const errorCode = audioPlayer.error ? audioPlayer.error.code : 'unknown';</p>
-<p class="p1"><span class="Apple-converted-space">            </span>console.error("Audio error event:", e, "Error Code:", errorCode);</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>let descriptiveMessage = "An unknown streaming error occurred. Try a different station.";</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>switch (errorCode) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>case 1:</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>descriptiveMessage = "Aborted (Code 1): The stream playback was stopped by the user or software.";</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>break;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>case 2:</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>descriptiveMessage = "Network Error (Code 2): Check your internet connection. The stream was interrupted due to a network issue.";</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>break;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>case 3:</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>descriptiveMessage = "Decoding Error (Code 3): The stream format may not be supported by your browser or the data is corrupted.";</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>break;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>case 4:</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>descriptiveMessage = "Source Not Found (Code 4): The stream link is likely broken or the server rejected the connection. Please try the other station.";</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>break;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>showError(descriptiveMessage);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>pauseStream(false);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>});</p>
-<p class="p1"><span class="Apple-converted-space">        </span>// **END FIX**</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function showLoading() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>controlIcon.style.display = 'none';</p>
-<p class="p1"><span class="Apple-converted-space">            </span>loadingSpinner.style.display = 'block';</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (isPlaying) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>currentStatus.textContent = "Buffering...";</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function hideLoading() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>controlIcon.style.display = 'block';</p>
-<p class="p1"><span class="Apple-converted-space">            </span>loadingSpinner.style.display = 'none';</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (isPlaying) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>currentStatus.textContent = `Streaming live from Germany...`;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function showError(message) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>errorMessage.textContent = message;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>errorMessage.classList.remove('hidden');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>currentStatus.textContent = "Error. See message below.";</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// Run initialization when the window loads</p>
-<p class="p1"><span class="Apple-converted-space">        </span>window.onload = initializePlayer;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4 font-sans">
+
+    <div id="app" class="w-full max-w-md">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-extrabold text-german-black tracking-tight">🇩🇪 Luna's German Radio</h1>
+            <p class="text-gray-500 mt-2">Listen to live German radio stations from anywhere.</p>
+        </header>
+
+        <div class="radio-card bg-card-bg p-6 rounded-xl border border-gray-100">
+            
+            <!-- Station Selector -->
+            <div class="mb-6">
+                <label for="station-select" class="block text-sm font-medium text-gray-700 mb-2">Select Station:</label>
+                <select id="station-select" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-german-red focus:border-german-red transition duration-150 shadow-sm text-lg">
+                    <!-- Options populated by JavaScript -->
+                </select>
+            </div>
+
+            <!-- Current Track/Station Display -->
+            <div class="text-center mb-8">
+                <p id="current-station-name" class="text-2xl font-bold text-german-red mb-1 truncate">
+                    Select a Station
+                </p>
+                <p id="current-status" class="text-sm text-gray-500 italic">
+                    Ready to stream.
+                </p>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex justify-center space-x-4">
+                <button id="play-pause-btn" class="play-pause-btn w-20 h-20 rounded-full flex items-center justify-center text-3xl shadow-xl hover:shadow-2xl disabled:opacity-50" disabled>
+                    <span id="control-icon" class="leading-none">&#9654;</span> <!-- Play icon -->
+                    <div id="loading-spinner" class="loading-ring"></div>
+                </button>
+            </div>
+
+            <!-- Hidden Audio Element -->
+            <audio id="audio-player" style="display: none;"></audio>
+            
+            <p id="error-message" class="text-sm text-red-500 mt-6 text-center hidden p-3 bg-red-50 rounded-lg border border-red-200">
+                <!-- Error messages go here -->
+            </p>
+
+        </div>
+        
+    </div>
+
+    <script>
+        // --- German Radio Player Logic ---
+        
+        // 1. Static List of German Radio Stations (Name and Stream URL)
+        // Only including DIE NEUE 107.7 and bigFM as requested, with simplified names.
+        const germanStations = [
+            // DIE NEUE 107.7
+            { 
+                name: "DIE NEUE 107.7", 
+                url: "https://dieneue1077.cast.addradio.de/dieneue1077/rock/high/stream.mp3" 
+            },
+            
+            // bigFM
+            { 
+                name: "bigFM", 
+                url: "https://stream.bigfm.de/bw/mp3-128" 
+            },
+        ];
+
+        // 2. DOM Element References
+        const audioPlayer = document.getElementById('audio-player');
+        const stationSelect = document.getElementById('station-select');
+        const playPauseBtn = document.getElementById('play-pause-btn');
+        const controlIcon = document.getElementById('control-icon');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const currentStationName = document.getElementById('current-station-name');
+        const currentStatus = document.getElementById('current-status');
+        const errorMessage = document.getElementById('error-message');
+
+        let isPlaying = false;
+        let currentStationUrl = null;
+
+        // 3. Initialization: Populate the dropdown
+        function initializePlayer() {
+            // Add a default placeholder option
+            let defaultOption = document.createElement('option');
+            defaultOption.value = "";
+            defaultOption.textContent = "--- Select a Station to Start ---";
+            stationSelect.appendChild(defaultOption);
+            
+            // Populate stations
+            germanStations.forEach((station, index) => {
+                let option = document.createElement('option');
+                option.value = station.url;
+                option.textContent = station.name;
+                option.dataset.index = index;
+                stationSelect.appendChild(option);
+            });
+
+            // Enable the button once initialized
+            playPauseBtn.disabled = false;
+        }
+
+        // 4. Handle Play/Pause Button Click
+        playPauseBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                pauseStream();
+            } else {
+                playStream();
+            }
+        });
+
+        // 5. Handle Station Selection Change
+        stationSelect.addEventListener('change', () => {
+            const selectedOption = stationSelect.options[stationSelect.selectedIndex];
+            const newUrl = selectedOption.value;
+
+            if (newUrl && newUrl !== currentStationUrl) {
+                // New station selected, update URL and try to play
+                currentStationUrl = newUrl;
+                currentStationName.textContent = selectedOption.textContent;
+                errorMessage.classList.add('hidden');
+                
+                // If it was playing, restart the stream on the new URL
+                if (isPlaying) {
+                    pauseStream();
+                    audioPlayer.src = newUrl;
+                    playStream();
+                } else {
+                    // Otherwise, just update the source and wait for play click
+                    audioPlayer.src = newUrl;
+                    currentStatus.textContent = "Ready: Press Play to start.";
+                }
+            } else if (!newUrl) {
+                // Placeholder selected
+                pauseStream();
+                currentStationName.textContent = "Select a Station";
+                currentStatus.textContent = "Ready to stream.";
+            }
+        });
+
+        // 6. Player Control Functions
+        function playStream() {
+            if (!currentStationUrl) {
+                currentStatus.textContent = "Please select a radio station first.";
+                return;
+            }
+            
+            showLoading();
+            audioPlayer.play()
+                .then(() => {
+                    // Success, stream is playing
+                    isPlaying = true;
+                    controlIcon.innerHTML = '&#9208;'; // Pause icon
+                    currentStatus.textContent = `Streaming live from Germany...`;
+                    hideLoading();
+                })
+                .catch(error => {
+                    // Catch errors (like network/stream failure due to browser autoplay policy)
+                    console.error("Playback failed (User Interaction Required?):", error);
+                    showError("Autoplay failed. Please ensure you have interacted with the player once (clicked Play). If the error persists, try another station.");
+                    pauseStream(false);
+                });
+        }
+
+        function pauseStream(updateStatus = true) {
+            audioPlayer.pause();
+            isPlaying = false;
+            controlIcon.innerHTML = '&#9654;'; // Play icon
+            hideLoading();
+            if (updateStatus) {
+                currentStatus.textContent = "Paused.";
+            }
+        }
+        
+        // 7. Status and Error Handling
+        audioPlayer.addEventListener('waiting', showLoading);
+        audioPlayer.addEventListener('stalled', showLoading);
+        audioPlayer.addEventListener('canplay', hideLoading);
+        
+        // **FIX**: Enhanced Error Listener to provide detailed HTML5 Media Error codes
+        audioPlayer.addEventListener('error', (e) => {
+            const errorCode = audioPlayer.error ? audioPlayer.error.code : 'unknown';
+            console.error("Audio error event:", e, "Error Code:", errorCode);
+            
+            let descriptiveMessage = "An unknown streaming error occurred. Try a different station.";
+            
+            switch (errorCode) {
+                case 1:
+                    descriptiveMessage = "Aborted (Code 1): The stream playback was stopped by the user or software.";
+                    break;
+                case 2:
+                    descriptiveMessage = "Network Error (Code 2): Check your internet connection. The stream was interrupted due to a network issue.";
+                    break;
+                case 3:
+                    descriptiveMessage = "Decoding Error (Code 3): The stream format may not be supported by your browser or the data is corrupted.";
+                    break;
+                case 4:
+                    descriptiveMessage = "Source Not Found (Code 4): The stream link is likely broken or the server rejected the connection. Please try the other station.";
+                    break;
+            }
+
+            showError(descriptiveMessage);
+            pauseStream(false);
+        });
+        // **END FIX**
+
+        function showLoading() {
+            controlIcon.style.display = 'none';
+            loadingSpinner.style.display = 'block';
+            if (isPlaying) {
+                currentStatus.textContent = "Buffering...";
+            }
+        }
+
+        function hideLoading() {
+            controlIcon.style.display = 'block';
+            loadingSpinner.style.display = 'none';
+            if (isPlaying) {
+                currentStatus.textContent = `Streaming live from Germany...`;
+            }
+        }
+        
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.remove('hidden');
+            currentStatus.textContent = "Error. See message below.";
+        }
+
+        // Run initialization when the window loads
+        window.onload = initializePlayer;
+
+    </script>
 </body>
 </html>
